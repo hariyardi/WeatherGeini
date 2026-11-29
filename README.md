@@ -13,8 +13,9 @@ no mock data.
 
 ## Live app
 
-- Production: _added after deployment_
+- Production: **https://weathergenie-eta.vercel.app**
 - Source: https://github.com/hariyardi/WeatherGeini
+- Vercel project: `weathergenie` (`prj_mJ1xBQE767im7yQpoADtQZG4fUqH`)
 
 ## Features
 
@@ -112,12 +113,25 @@ request never blanks a card that already has valid data.
 
 ## Deploy
 
-The repository is a static site. `vercel.json` sets `outputDirectory: "public"`, so no
-build step is required.
+The site is a static bundle. `vercel.json` sets `outputDirectory: "public"`, so there is
+no build step.
+
+Production URL: https://weathergenie-eta.vercel.app
 
 ```bash
-vercel --prod
+npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
 ```
+
+### Automatic deploys on push
+
+Vercel can deploy `main` on every push once the repository is connected to the project:
+
+1. Open the `weathergenie` project in the Vercel dashboard.
+2. **Settings → Git → Connect Git Repository** → `hariyardi/WeatherGeini`, branch `main`.
+
+That connection needs a GitHub login connection on the Vercel account and can only be
+completed in a browser, so it is a one-time manual step. Until then, deploy from the CLI
+with the command above.
 
 ## Known limitations
 
