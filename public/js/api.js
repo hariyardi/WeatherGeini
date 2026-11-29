@@ -68,7 +68,7 @@ export async function fetchCurrentWeather(city, { signal } = {}) {
   const url = new URL(WEATHER_API_BASE);
   url.searchParams.set("key", WEATHER_API_KEY.trim());
   url.searchParams.set("q", city);
-  url.searchParams.set("aqi", "no");
+  url.searchParams.set("aqi", "yes");
 
   let response;
   try {

@@ -863,7 +863,7 @@ main.container {
 
 .metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
   margin-top: 18px;
 }
@@ -900,6 +900,24 @@ main.container {
 .metric__icon--humidity { color: #2b7fb8; }
 .metric__icon--wind { color: #7a6bd0; }
 .metric__icon--uv { color: #b8790a; }
+
+/* Air quality — colour follows the US EPA band (label text always states it). */
+.metric[data-aqi="1"] { --aqi: #15795b; --aqi-soft: #e8f8f1; }
+.metric[data-aqi="2"] { --aqi: #8a5a06; --aqi-soft: #fdf3df; }
+.metric[data-aqi="3"] { --aqi: #b45309; --aqi-soft: #fdeee0; }
+.metric[data-aqi="4"] { --aqi: #b42334; --aqi-soft: #fdeaed; }
+.metric[data-aqi="5"] { --aqi: #7b2fa8; --aqi-soft: #f5eafd; }
+.metric[data-aqi="6"] { --aqi: #8f2434; --aqi-soft: #fbe7ea; }
+
+.metric__icon--aqi {
+  color: var(--aqi, #15795b);
+  background: var(--aqi-soft, #eef8f3);
+}
+
+.metric[data-aqi] .metric__sub {
+  color: var(--aqi);
+  font-weight: 600;
+}
 
 .metric__label {
   color: var(--muted);
@@ -1126,6 +1144,7 @@ main.container {
   .weather__grid { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: 0; }
   .personality { min-height: 0; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .details__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1140,6 +1159,16 @@ main.container {
   .metric__top { flex: 0 0 auto; }
   .metric__value { margin: 0 0 0 auto; font-size: 1.45rem; text-align: right; }
   .metric__sub { display: none; }
+
+  /* Keep the AQI band visible — it is the only non-colour signal. */
+  .metric[data-aqi] { flex-wrap: wrap; }
+  .metric[data-aqi] .metric__sub {
+    display: block;
+    flex: 1 0 100%;
+    margin-top: 2px;
+    text-align: right;
+  }
+
   .site-footer { flex-direction: column; }
 }
 

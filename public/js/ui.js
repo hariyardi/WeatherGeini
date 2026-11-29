@@ -50,10 +50,16 @@ const els = {
   metricWindSub: $("metric-wind-sub"),
   metricUv: $("metric-uv"),
   metricUvSub: $("metric-uv-sub"),
+  metricAqiCard: $("metric-aqi-card"),
+  metricAqi: $("metric-aqi"),
+  metricAqiSub: $("metric-aqi-sub"),
 
   detailCloud: $("detail-cloud"),
   detailVisibility: $("detail-visibility"),
   detailPressure: $("detail-pressure"),
+  detailPm25: $("detail-pm25"),
+  detailPm10: $("detail-pm10"),
+  detailO3: $("detail-o3"),
   detailWind: $("detail-wind"),
   detailTempF: $("detail-tempf"),
   detailTz: $("detail-tz"),
@@ -95,6 +101,27 @@ function uvDescriptor(uv) {
   if (value < 8) return "High exposure";
   if (value < 11) return "Very high exposure";
   return "Extreme exposure";
+}
+
+/** WeatherAPI ships the US EPA 1–6 band as `us-epa-index`. */
+const AQI_LABELS = {
+  1: "Good",
+  2: "Moderate",
+  3: "Unhealthy for sensitive groups",
+  4: "Unhealthy",
+  5: "Very unhealthy",
+  6: "Hazardous",
+};
+
+function aqiLabel(index) {
+  const value = toNumber(index);
+  if (value === null) return "Not reported";
+  return AQI_LABELS[Math.min(6, Math.max(1, Math.round(value)))] || "Not reported";
+}
+
+function withUnit(value, unit) {
+  const n = toNumber(value);
+  return n === null ? "—" : `${formatNumber(n)} ${unit}`;
 }
 
 function iconUrl(icon) {
@@ -285,10 +312,25 @@ export function renderWeather({ data, personality }) {
   els.metricUv.textContent = formatNumber(current.uv);
   els.metricUvSub.textContent = uvDescriptor(current.uv);
 
+  // Air quality (optional block — some stations don't report it)
+  const air = current.air_quality || {};
+  const epaIndex = toNumber(air["us-epa-index"]);
+  els.metricAqi.textContent = epaIndex === null ? "—" : formatNumber(epaIndex);
+  if (epaIndex === null) {
+    els.metricAqiCard.removeAttribute("data-aqi");
+    els.metricAqiSub.textContent = "Not reported for this city";
+  } else {
+    els.metricAqiCard.dataset.aqi = String(Math.min(6, Math.max(1, Math.round(epaIndex))));
+    els.metricAqiSub.textContent = `${aqiLabel(epaIndex)} · PM2.5 ${formatNumber(air.pm2_5)} µg/m³`;
+  }
+
   // Secondary details
   els.detailCloud.textContent = `${formatNumber(current.cloud)}%`;
   els.detailVisibility.textContent = `${formatNumber(current.vis_km)} km`;
   els.detailPressure.textContent = `${formatNumber(current.pressure_mb)} mb`;
+  els.detailPm25.textContent = withUnit(air.pm2_5, "µg/m³");
+  els.detailPm10.textContent = withUnit(air.pm10, "µg/m³");
+  els.detailO3.textContent = withUnit(air.o3, "µg/m³");
   els.detailWind.textContent = `${formatNumber(current.wind_kph)} km/h`;
   els.detailTempF.textContent = `${formatNumber(current.temp_f)} °F`;
   els.detailTz.textContent = tz;

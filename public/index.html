@@ -205,6 +205,20 @@
           <p class="metric__value"><span id="metric-uv">—</span><span class="metric__unit">index</span></p>
           <p class="metric__sub" id="metric-uv-sub">UV exposure</p>
         </article>
+
+        <article class="card metric" id="metric-aqi-card">
+          <div class="metric__top">
+            <span class="metric__icon metric__icon--aqi" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <path d="M20 3.8c-8.2-.4-13.4 3-13.4 8.9a5.7 5.7 0 0 0 5.7 5.7c5.9 0 8.1-6.4 7.7-14.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M6.8 20.2c1.6-4.7 4.5-7.8 8.6-9.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <p class="metric__label">Air quality</p>
+          </div>
+          <p class="metric__value"><span id="metric-aqi">—</span><span class="metric__unit">US EPA</span></p>
+          <p class="metric__sub" id="metric-aqi-sub">Air quality index</p>
+        </article>
       </div>
 
       <article class="card details" aria-labelledby="details-heading">
@@ -224,6 +238,18 @@
           <div class="detail">
             <dt class="detail__label">Pressure</dt>
             <dd class="detail__value" id="detail-pressure">—</dd>
+          </div>
+          <div class="detail">
+            <dt class="detail__label">PM2.5</dt>
+            <dd class="detail__value" id="detail-pm25">—</dd>
+          </div>
+          <div class="detail">
+            <dt class="detail__label">PM10</dt>
+            <dd class="detail__value" id="detail-pm10">—</dd>
+          </div>
+          <div class="detail">
+            <dt class="detail__label">Ozone (O₃)</dt>
+            <dd class="detail__value" id="detail-o3">—</dd>
           </div>
           <div class="detail">
             <dt class="detail__label">Wind speed</dt>

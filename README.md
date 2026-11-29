@@ -24,8 +24,11 @@ no mock data.
 - **Popular cities** — Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Kolkata, Pune,
   Ahmedabad, New York, London as clickable chips with a selected state.
 - **Live conditions** — temperature (°C), feels-like, condition + API icon, humidity,
-  wind (km/h), UV index, cloud cover, visibility, pressure, °F and last-updated time in
-  the city's own timezone.
+  wind (km/h), UV index, air quality (US EPA index + band), cloud cover, visibility,
+  pressure, PM2.5 / PM10 / ozone, °F and last-updated time in the city's own timezone.
+- **Air quality** — requested with `aqi=yes`; shows the EPA 1–6 band (Good → Hazardous),
+  colour-coded with the band name always spelled out, plus pollutant concentrations.
+  Cities whose station does not report AQI show "Not reported" instead of a fake value.
 - **Sky personality** — a rule-based interpretation of temperature, condition and wind.
 - **JSON viewer** — formatted and raw payloads, tab switching, copy to clipboard,
   scrollable panel, refreshed on every successful request.
@@ -124,14 +127,11 @@ npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"
 
 ### Automatic deploys on push
 
-Vercel can deploy `main` on every push once the repository is connected to the project:
+The repository is connected to the Vercel project, so every push to `main` triggers a
+production deploy (and pull requests get preview URLs). Nothing else to configure.
 
-1. Open the `weathergenie` project in the Vercel dashboard.
-2. **Settings → Git → Connect Git Repository** → `hariyardi/WeatherGeini`, branch `main`.
-
-That connection needs a GitHub login connection on the Vercel account and can only be
-completed in a browser, so it is a one-time manual step. Until then, deploy from the CLI
-with the command above.
+If the connection is ever removed: Vercel → `weathergenie` → **Settings → Git →
+Connect Git Repository** → `hariyardi/WeatherGeini`, branch `main`.
 
 ## Known limitations
 
