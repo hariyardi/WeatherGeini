@@ -1,0 +1,16 @@
+# Secrets / local config
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Vercel
+.vercel/
